@@ -5,9 +5,15 @@ from app.core.config import settings
 
 app = FastAPI(title=settings.app_name, version="0.2.0")
 
+production_origins = [
+    "https://karnataka-transit-web.onrender.com",
+    "https://karnataka-transit.onrender.com",
+]
+allowed_origins = list(dict.fromkeys([*settings.cors_origin_list, *production_origins]))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origin_list,
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

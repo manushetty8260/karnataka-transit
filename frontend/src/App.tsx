@@ -9,7 +9,7 @@ import {
   UserRound,
 } from 'lucide-react'
 
-const API_URL = '/api'
+const API_URL = 'https://karnataka-transit-api.onrender.com/api'
 
 function App() {
   const [from, setFrom] = useState('Bengaluru')
